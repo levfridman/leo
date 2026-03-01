@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Экспертный клуб «Эволюция» — Лео Фридман</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Manrope', sans-serif;
+      font-size: 17px;
+      line-height: 1.7;
+      color: #1a1a1a;
+      background: #f8f9f7;
+      padding-top: 52px; /* sticky bar height */
+    }
+
+    /* ===== VARIABLES ===== */
+    :root {
+      --green-dark: #14471E;
+      --green-mid: #68904D;
+      --gray-light: #C8D2D1;
+      --amber: #EE9B01;
+      --orange: #DA6A00;
+      --bg: #f8f9f7;
+      --white: #ffffff;
+      --text: #1a1a1a;
+      --text-muted: #5a6572;
+      --radius: 16px;
+      --radius-sm: 8px;
+    }
+
+    /* ===== TYPOGRAPHY ===== */
+    h1, h2, h3 { font-family: 'Playfair Display', serif; line-height: 1.2; }
+    h1 { font-size: clamp(2rem, 5vw, 3.2rem); }
+    h2 { font-size: clamp(1.6rem, 4vw, 2.5rem); }
+    h3 { font-size: clamp(1.1rem, 2.5vw, 1.4rem); }
+    p { margin-bottom: 1em; }
+    p:last-child { margin-bottom: 0; }
+
+    /* ===== LAYOUT ===== */
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    section { padding: 80px 0; }
+    section:nth-child(even) { background: var(--white); }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-block;
+      padding: 16px 36px;
+      border-radius: 50px;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+      line-height: 1.3;
+    }
+    .btn-primary {
+      background: var(--amber);
+      color: #1a1a1a;
+    }
+    .btn-primary:hover { background: var(--orange); color: var(--white); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(238,155,1,0.35); }
+    .btn-lg { padding: 20px 48px; font-size: 1.1rem; }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--amber);
+      color: var(--amber);
+    }
+    .btn-outline:hover { background: var(--amber); color: #1a1a1a; }
+
+    /* ===== STICKY BAR ===== */
+    .sticky-bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: var(--green-dark);
+      color: var(--white);
+      z-index: 1000;
+      height: 52px;
+      display: flex;
+      align-items: center;
+    }
+    .sticky-bar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      width: 100%;
+    }
+    .sticky-bar-text {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.9);
+    }
+    .sticky-bar .btn {
+      padding: 7px 20px;
+      font-size: 0.8rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* ===== SOCIAL PROOF STRIP ===== */
+    .proof-strip {
+      background: var(--green-mid);
+      color: var(--white);
+      text-align: center;
+      padding: 14px 24px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    /* ===== BLOCK 1: HERO ===== */
+    .hero {
+      background: linear-gradient(135deg, var(--green-dark) 0%, #1d6b2c 100%);
+      color: var(--white);
+      padding: 100px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(104,144,77,0.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-pre {
+      display: inline-block;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 50px;
+      padding: 6px 18px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-bottom: 28px;
+      color: rgba(255,255,255,0.9);
+    }
+    .hero h1 {
+      color: var(--white);
+      margin-bottom: 28px;
+      max-width: 780px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--amber);
+    }
+    .hero-sub {
+      font-size: 1.1rem;
+      line-height: 1.75;
+      color: rgba(255,255,255,0.85);
+      max-width: 680px;
+      margin-bottom: 44px;
+    }
+    .hero-cta-group { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+    .hero-micro {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.6);
+      font-weight: 500;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 60px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(255,255,255,0.15);
+      flex-wrap: wrap;
+    }
+    .stat-item { text-align: left; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--amber);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.65);
+      margin-top: 4px;
+    }
+
+    /* ===== SECTION LABEL ===== */
+    .section-label {
+      display: inline-block;
+      background: var(--gray-light);
+      color: var(--green-dark);
+      border-radius: 50px;
+      padding: 5px 16px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .section-label.light {
+      background: rgba(255,255,255,0.15);
+      color: rgba(255,255,255,0.9);
+    }
+
+    /* ===== BLOCK 2: PAIN ===== */
+    .pain { background: var(--bg); }
+    .pain-text {
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+      line-height: 1.85;
+    }
+    .pain-text p { margin-bottom: 1.2em; }
+    .pain-highlight {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-top: 32px;
+      padding: 24px 28px;
+      background: var(--white);
+      border-left: 4px solid var(--amber);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    /* ===== BLOCK 3: ROOT CAUSE ===== */
+    .root-cause { background: var(--white); }
+    .root-cause-text { max-width: 680px; margin: 0 auto; font-size: 1.05rem; line-height: 1.85; }
+    .root-highlight {
+      background: linear-gradient(135deg, var(--green-dark), #1d6b2c);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 32px 36px;
+      margin-top: 40px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* ===== BLOCK 4: MECHANISM ===== */
+    .mechanism { background: var(--bg); }
+    .mechanism-sub {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 620px;
+      margin: 16px 0 48px;
+      line-height: 1.7;
+    }
+    .principles-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 56px;
+    }
+    .principle-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 28px;
+      border: 1px solid #e8ece8;
+      transition: box-shadow 0.2s;
+    }
+    .principle-card:hover { box-shadow: 0 8px 32px rgba(20,71,30,0.1); }
+    .principle-num {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--gray-light);
+      font-family: 'Playfair Display', serif;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    .principle-card h3 { color: var(--green-dark); margin-bottom: 10px; font-family: 'Manrope', sans-serif; font-size: 1rem; font-weight: 700; }
+    .principle-card p { font-size: 0.92rem; color: var(--text-muted); margin: 0; }
+    .vs-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 24px;
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+    }
+    .vs-table th {
+      padding: 16px 24px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-align: left;
+    }
+    .vs-table th:first-child { background: #f0f2f0; color: var(--text-muted); width: 50%; }
+    .vs-table th:last-child { background: var(--green-dark); color: var(--white); }
+    .vs-table td {
+      padding: 16px 24px;
+      border-top: 1px solid #eef0ee;
+      font-size: 0.95rem;
+      vertical-align: top;
+    }
+    .vs-table td:first-child { color: var(--text-muted); }
+    .vs-table td:last-child { color: var(--green-dark); font-weight: 600; }
+    .vs-table tr:nth-child(even) td:first-child { background: #f9faf9; }
+    .vs-table tr:nth-child(even) td:last-child { background: rgba(20,71,30,0.03); }
+
+    /* ===== BLOCK 5: WHAT'S INSIDE ===== */
+    .inside { background: var(--white); }
+    .inside-lead {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 16px 0 48px;
+    }
+    .inside-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .inside-card {
+      background: var(--bg);
+      border-radius: var(--radius);
+      padding: 28px;
+      border: 1px solid #e8ece8;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .inside-card:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(20,71,30,0.1); }
+    .inside-icon { font-size: 2rem; margin-bottom: 16px; display: block; }
+    .inside-card h3 { font-family: 'Manrope', sans-serif; font-size: 1.05rem; font-weight: 700; color: var(--green-dark); margin-bottom: 10px; }
+    .inside-card p { font-size: 0.92rem; color: var(--text-muted); margin: 0; line-height: 1.65; }
+
+    /* ===== BLOCK 6: STAGES ===== */
+    .stages { background: var(--green-dark); color: var(--white); }
+    .stages h2 { color: var(--white); }
+    .stages-sub {
+      color: rgba(255,255,255,0.75);
+      max-width: 600px;
+      margin: 16px 0 48px;
+      font-size: 1.05rem;
+    }
+    .stages-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .stage-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      transition: background 0.2s;
+    }
+    .stage-card:hover { background: rgba(255,255,255,0.13); }
+    .stage-icon { font-size: 2.2rem; margin-bottom: 14px; display: block; }
+    .stage-num {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 8px;
+    }
+    .stage-card h3 { font-family: 'Manrope', sans-serif; font-size: 1rem; font-weight: 800; color: var(--white); margin-bottom: 6px; }
+    .stage-meta { font-size: 0.78rem; color: rgba(255,255,255,0.5); font-style: italic; margin-bottom: 12px; }
+    .stage-card p { font-size: 0.88rem; color: rgba(255,255,255,0.75); margin-bottom: 16px; line-height: 1.6; }
+    .stage-need { font-size: 0.82rem; color: var(--amber); font-weight: 600; font-style: italic; }
+    .stages-note {
+      margin-top: 40px;
+      background: rgba(238,155,1,0.12);
+      border: 1px solid rgba(238,155,1,0.3);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.9);
+    }
+
+    /* ===== BLOCK 7: FOR WHOM ===== */
+    .forwhom { background: var(--bg); }
+    .forwhom-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 40px;
+    }
+    .forwhom-col-yes { }
+    .forwhom-col-no { }
+    .forwhom-col-head {
+      font-family: 'Manrope', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      padding: 14px 20px;
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+      margin-bottom: 0;
+    }
+    .forwhom-col-yes .forwhom-col-head { background: var(--green-dark); color: var(--white); }
+    .forwhom-col-no .forwhom-col-head { background: #e8e8e8; color: var(--text-muted); }
+    .forwhom-list {
+      list-style: none;
+      background: var(--white);
+      border: 1px solid #e8ece8;
+      border-top: none;
+      border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+      overflow: hidden;
+    }
+    .forwhom-list li {
+      padding: 16px 20px;
+      font-size: 0.93rem;
+      line-height: 1.6;
+      border-top: 1px solid #f0f2f0;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .forwhom-list li:first-child { border-top: none; }
+    .forwhom-list li .icon { flex-shrink: 0; margin-top: 2px; }
+
+    /* ===== BLOCK 8: SPEAKERS ===== */
+    .speakers { background: var(--white); }
+    .speakers-sub {
+      color: var(--text-muted);
+      max-width: 620px;
+      margin: 16px 0 48px;
+      font-size: 1rem;
+    }
+    .speakers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .speaker-card {
+      background: var(--bg);
+      border-radius: var(--radius);
+      padding: 28px;
+      border: 1px solid #e8ece8;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .speaker-card:hover { box-shadow: 0 8px 32px rgba(20,71,30,0.1); transform: translateY(-2px); }
+    .speaker-avatar {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: var(--green-mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+      font-family: 'Playfair Display', serif;
+      color: var(--white);
+      font-weight: 700;
+    }
+    .speaker-card h3 { font-family: 'Manrope', sans-serif; font-size: 0.95rem; font-weight: 800; color: var(--green-dark); margin-bottom: 4px; }
+    .speaker-role {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--amber);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+    .speaker-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.65; margin: 0; }
+    .speaker-card.leo {
+      background: linear-gradient(135deg, var(--green-dark), #1d6b2c);
+      border-color: transparent;
+    }
+    .speaker-card.leo h3 { color: var(--white); }
+    .speaker-card.leo p { color: rgba(255,255,255,0.8); }
+    .speaker-card.leo .speaker-avatar { background: rgba(255,255,255,0.15); }
+
+    /* ===== BLOCK 9: REVIEWS ===== */
+    .reviews { background: var(--bg); }
+    .reviews-placeholder {
+      background: var(--white);
+      border: 2px dashed var(--gray-light);
+      border-radius: var(--radius);
+      padding: 48px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+    .reviews-placeholder h3 { font-family: 'Manrope', sans-serif; font-size: 1.1rem; margin-bottom: 12px; color: var(--text); }
+    .reviews-placeholder p { font-size: 0.92rem; margin: 0; }
+
+    /* ===== BLOCK 10: PRICING ===== */
+    .pricing { background: var(--white); }
+    .pricing-sub {
+      color: var(--text-muted);
+      margin: 16px 0 12px;
+      font-size: 1rem;
+    }
+    .deadline-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff3cd;
+      border: 1px solid #ffc107;
+      border-radius: 50px;
+      padding: 8px 20px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #856404;
+      margin-bottom: 40px;
+    }
+    .includes-box {
+      background: var(--bg);
+      border-radius: var(--radius);
+      padding: 32px 36px;
+      margin-bottom: 40px;
+      border: 1px solid #e8ece8;
+    }
+    .includes-box h3 { font-family: 'Manrope', sans-serif; font-size: 1rem; font-weight: 800; color: var(--green-dark); margin-bottom: 20px; }
+    .includes-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 32px;
+      list-style: none;
+    }
+    .includes-list li {
+      font-size: 0.9rem;
+      color: var(--text);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .includes-list li::before {
+      content: '✓';
+      color: var(--green-mid);
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .pricing-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+    .pricing-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 2px solid #e8ece8;
+      transition: box-shadow 0.2s, transform 0.2s;
+      background: var(--white);
+    }
+    .pricing-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(20,71,30,0.12); }
+    .pricing-card.featured {
+      border-color: var(--green-dark);
+      position: relative;
+    }
+    .pricing-badge {
+      background: var(--green-dark);
+      color: var(--white);
+      text-align: center;
+      padding: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .pricing-body { padding: 28px; }
+    .pricing-period { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 16px; }
+    .pricing-price-old { font-size: 0.95rem; color: var(--text-muted); text-decoration: line-through; margin-bottom: 4px; }
+    .pricing-price-new {
+      font-size: 2.4rem;
+      font-weight: 800;
+      font-family: 'Playfair Display', serif;
+      color: var(--green-dark);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .pricing-price-note { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 20px; }
+    .pricing-save {
+      display: inline-block;
+      background: #e8f5e9;
+      color: var(--green-dark);
+      border-radius: 50px;
+      padding: 4px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    .pricing-cta { width: 100%; display: block; text-align: center; }
+    .price-anchor {
+      background: linear-gradient(135deg, var(--green-dark), #1d6b2c);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 32px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .price-anchor h3 { font-family: 'Manrope', sans-serif; font-size: 1.1rem; font-weight: 800; color: var(--white); margin-bottom: 8px; }
+    .price-anchor p { font-size: 0.92rem; color: rgba(255,255,255,0.8); margin: 0; }
+    .price-anchor .btn { flex-shrink: 0; }
+
+    /* ===== BLOCK 11: FAQ ===== */
+    .faq { background: var(--bg); }
+    .faq-list { max-width: 740px; margin-top: 40px; }
+    .faq-item {
+      background: var(--white);
+      border-radius: var(--radius-sm);
+      margin-bottom: 12px;
+      border: 1px solid #e8ece8;
+      overflow: hidden;
+    }
+    .faq-question {
+      width: 100%;
+      text-align: left;
+      padding: 22px 24px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: 'Manrope', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transition: color 0.2s;
+    }
+    .faq-question:hover { color: var(--green-dark); }
+    .faq-icon {
+      width: 28px; height: 28px;
+      background: var(--green-dark);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      transition: transform 0.25s;
+      font-weight: 400;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--amber); }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.2s;
+    }
+    .faq-answer-inner {
+      padding: 0 24px 22px;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+    }
+
+    /* ===== BLOCK 12: FINAL CTA ===== */
+    .final-cta {
+      background: linear-gradient(135deg, var(--green-dark) 0%, #1d6b2c 100%);
+      color: var(--white);
+      text-align: center;
+    }
+    .final-cta h2 { color: var(--white); max-width: 680px; margin: 0 auto 24px; }
+    .final-cta-text {
+      color: rgba(255,255,255,0.8);
+      max-width: 580px;
+      margin: 0 auto 40px;
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+    .final-cta-micro {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.55);
+      margin-top: 16px;
+    }
+
+    /* ===== BLOCK 13: P.S. ===== */
+    .ps-block { background: var(--bg); }
+    .ps-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 48px;
+      border: 1px solid #e8ece8;
+      position: relative;
+    }
+    .ps-inner::before {
+      content: '"';
+      position: absolute;
+      top: -20px; left: 40px;
+      font-size: 8rem;
+      font-family: 'Playfair Display', serif;
+      color: var(--green-dark);
+      opacity: 0.08;
+      line-height: 1;
+    }
+    .ps-text { font-size: 1rem; line-height: 1.85; color: var(--text); }
+    .ps-signature {
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-top: 20px;
+      border-top: 1px solid #f0f2f0;
+    }
+    .ps-avatar {
+      width: 56px; height: 56px;
+      background: var(--green-dark);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      color: var(--white);
+      font-weight: 700;
+      font-family: 'Playfair Display', serif;
+      flex-shrink: 0;
+    }
+    .ps-name { font-weight: 800; font-size: 1rem; color: var(--green-dark); }
+    .ps-title { font-size: 0.82rem; color: var(--text-muted); margin-top: 2px; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #0d2e12;
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 0.82rem;
+    }
+    footer a { color: rgba(255,255,255,0.6); text-decoration: none; }
+    footer a:hover { color: var(--amber); }
+
+    /* ===== EXIT INTENT POPUP ===== */
+    .popup-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .popup-overlay.active { display: flex; }
+    .popup {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 48px;
+      max-width: 480px;
+      width: 100%;
+      position: relative;
+      animation: popIn 0.3s ease;
+    }
+    @keyframes popIn { from { opacity: 0; transform: scale(0.92) translateY(16px); } to { opacity: 1; transform: none; } }
+    .popup-close {
+      position: absolute;
+      top: 16px; right: 20px;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--text-muted);
+      line-height: 1;
+      transition: color 0.2s;
+    }
+    .popup-close:hover { color: var(--text); }
+    .popup-icon { font-size: 3rem; margin-bottom: 16px; display: block; }
+    .popup h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--green-dark); margin-bottom: 14px; }
+    .popup p { font-size: 0.95rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 28px; }
+    .popup .btn { width: 100%; text-align: center; display: block; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      body { padding-top: 52px; font-size: 16px; }
+      section { padding: 56px 0; }
+      .sticky-bar-text { font-size: 0.75rem; }
+      .principles-grid { grid-template-columns: 1fr; }
+      .inside-grid { grid-template-columns: 1fr; }
+      .stages-grid { grid-template-columns: 1fr 1fr; }
+      .speakers-grid { grid-template-columns: 1fr 1fr; }
+      .pricing-cards { grid-template-columns: 1fr; }
+      .forwhom-cols { grid-template-columns: 1fr; }
+      .includes-list { grid-template-columns: 1fr; }
+      .price-anchor { flex-direction: column; text-align: center; }
+      .hero-stats { gap: 24px; }
+      .ps-inner { padding: 32px 24px; }
+      .popup { padding: 32px 24px; }
+    }
+    @media (max-width: 500px) {
+      .stages-grid { grid-template-columns: 1fr; }
+      .speakers-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- STICKY BAR -->
+<div class="sticky-bar">
+  <div class="container">
+    <span class="sticky-bar-text">⏰ Специальная цена для участников Инфоспринта — до 8 марта</span>
+    <a href="#pricing" class="btn btn-primary">Вступить →</a>
+  </div>
+</div>
+
+<!-- BLOCK 1: HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="section-label light">Для экспертов · помогающих практиков · владельцев онлайн-школ · продюсеров</div>
+    <h1>На твой онлайн-проект наконец-то<br /><em>посмотрят целиком</em></h1>
+    <p class="hero-sub">«Эволюция» — экспертный клуб, где команда практиков закрывает все ключевые блоки бизнеса: продукт, продажи, контент, трафик, юридическая безопасность и стратегия. Ты растёшь не рывками от курса к курсу — а последовательно, от хаоса к стабильному доходу.</p>
+    <div class="hero-cta-group">
+      <a href="#pricing" class="btn btn-primary btn-lg">Вступить в клуб →</a>
+      <span class="hero-micro">Специальная цена для участников Инфоспринта — до 8 марта</span>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">9</div>
+        <div class="stat-label">экспертов-практиков</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">7</div>
+        <div class="stat-label">направлений бизнеса</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">2–4</div>
+        <div class="stat-label">живых эфира в месяц</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">14</div>
+        <div class="stat-label">дней гарантия возврата</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF STRIP -->
+<div class="proof-strip">
+  9 экспертов-практиков &nbsp;·&nbsp; 7 направлений бизнеса &nbsp;·&nbsp; разборы каждый месяц &nbsp;·&nbsp; гарантия 14 дней
+</div>
+
+<!-- BLOCK 2: PAIN -->
+<section class="pain">
+  <div class="container">
+    <div class="section-label">Знакомо?</div>
+    <h2>Делаешь всё правильно.<br />А проект не взлетает.</h2>
+    <div class="pain-text" style="margin-top: 32px;">
+      <p>Прошёл курс по трафику — вроде понял.<br />Купил наставничество по продажам — тоже что-то щёлкнуло.<br />Послушал вебинар про контент — записал конспект.</p>
+      <p>Делаешь всё вроде правильно, как по учебнику.</p>
+      <p><strong>А проект — не взлетает.</strong></p>
+      <p>Клиенты приходят, но не покупают. Или покупают один раз — и пропадают. Подписчики есть, деньги в рекламу вложены, продукт создан — а стабильного дохода нет. Живёшь от запуска до запуска и чувствуешь себя белкой в колесе.</p>
+      <p>И вот ты уже думаешь: может, ниша не та? Может, мне не дано? Может, инфобизнес — это вообще не для меня?</p>
+      <div class="pain-highlight">Стоп. Проблема не в тебе. И не в нише.</div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOCK 3: ROOT CAUSE -->
+<section class="root-cause">
+  <div class="container">
+    <div class="section-label">Корень проблемы</div>
+    <h2>Знания есть. Но они — кусками.</h2>
+    <div class="root-cause-text" style="margin-top: 32px;">
+      <p>Представь, что ты болеешь. Идёшь к кардиологу — он лечит сердце. К неврологу — он лечит нервы. К гастроэнтерологу — он лечит желудок.</p>
+      <p>Каждый врач — профи. Каждый прописывает своё лечение. Но никто не смотрит на тебя <strong>целиком</strong>. А может, проблема вообще не в сердце — а в том, что ты неправильно ешь и не спишь.</p>
+      <p>В онлайн-бизнесе — та же история.</p>
+      <p>Ты ходишь по курсам, каждый эксперт лечит «свой орган»: один — трафик, другой — продажи, третий — контент. А на выходе — набор осколков, которые не складываются в картину.</p>
+      <p>Потому что бизнес — это живой организм. Продукт влияет на продажи. Продажи зависят от контента. Контент требует стратегии. А над всем этим — юридическая безопасность и бизнес-модель.</p>
+      <p>Лечить одно, игнорируя остальное — это как ходить к десяти врачам, но ни разу не пройти полное обследование.</p>
+      <div class="root-highlight">Именно поэтому мы создали «Эволюцию».</div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOCK 4: MECHANISM -->
+<section class="mechanism">
+  <div class="container">
+    <div class="section-label">Уникальный механизм</div>
+    <h2>«Карта Эволюции» — когда на твой проект наконец-то смотрят целиком</h2>
+    <p class="mechanism-sub">Не один наставник, который «разбирается во всём». А команда практиков — как консилиум врачей — каждый профи в своём блоке, но работающих вместе.</p>
+
+    <div class="principles-grid">
+      <div class="principle-card">
+        <div class="principle-num">01</div>
+        <h3>Целостный взгляд</h3>
+        <p>Мы не лечим симптомы — мы смотрим на весь проект. Потому что проблема с продажами может оказаться проблемой с продуктом. А проблема с трафиком — проблемой с позиционированием.</p>
+      </div>
+      <div class="principle-card">
+        <div class="principle-num">02</div>
+        <h3>Каждый блок = свой практик</h3>
+        <p>Не один человек, который «знает всё обо всём». А команда из 9 экспертов, каждый из которых делает то, о чём говорит — и покажет на своих цифрах.</p>
+      </div>
+      <div class="principle-card">
+        <div class="principle-num">03</div>
+        <h3>Рост по шагам, а не рывками</h3>
+        <p>Карта Эволюции ведёт от хаоса к стабильности последовательно. Не «внедри 47 инструментов за неделю», а «сделай один правильный шаг сегодня».</p>
+      </div>
+      <div class="principle-card">
+        <div class="principle-num">04</div>
+        <h3>Разборы на твоём проекте</h3>
+        <p>Теория без привязки к реальности — это просто информация. В клубе эксперты разбирают конкретно твой продукт, твою воронку, твои тексты.</p>
+      </div>
+      <div class="principle-card" style="grid-column: 1 / -1; max-width: 50%;">
+        <div class="principle-num">05</div>
+        <h3>Среда, которая тянет вверх</h3>
+        <p>Когда вокруг люди, которые растут и делятся опытом — ты растёшь быстрее. Не из-за мотивашек, а потому что видишь: это реально работает.</p>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Manrope',sans-serif; font-size:1.1rem; font-weight:800; color:var(--green-dark); margin-bottom:16px;">5 ошибок рынка, которые мы исправляем</h3>
+    <table class="vs-table">
+      <thead>
+        <tr>
+          <th>Что говорит рынок</th>
+          <th>Что говорим мы</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>«Найди наставника — он решит все проблемы»</td>
+          <td>Один человек не видит весь проект. Нужен консилиум.</td>
+        </tr>
+        <tr>
+          <td>«Прокачай одно слабое место — и всё заработает»</td>
+          <td>Бизнес — организм. Лечить одно, ломая другое — путь в никуда.</td>
+        </tr>
+        <tr>
+          <td>«Купи курс, внедри — и готово»</td>
+          <td>Курс даёт знание. Без среды и обратной связи 90% не внедряют ничего.</td>
+        </tr>
+        <tr>
+          <td>«Масштабируйся!»</td>
+          <td>Масштабировать хаос = большой хаос. Сначала — целостная основа.</td>
+        </tr>
+        <tr>
+          <td>«Просто больше работай»</td>
+          <td>Проблема не в количестве действий, а в том, что они не связаны между собой.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- BLOCK 5: INSIDE -->
+<section class="inside">
+  <div class="container">
+    <div class="section-label">Что внутри</div>
+    <h2>Что ты получаешь в «Эволюции»</h2>
+    <p class="inside-lead">Это не очередной клуб, где «раз в месяц созвон и чат, который никто не читает». Это работающая система, где каждый элемент помогает тебе расти.</p>
+    <div class="inside-grid">
+      <div class="inside-card">
+        <span class="inside-icon">🗺️</span>
+        <h3>Карта Эволюции</h3>
+        <p>Диагностика этапа твоего проекта + маршрут на 30/60/90 дней. Ты точно знаешь, за что браться первым — а не мечешься между «надо бы трафик» и «а может, переделать продукт».</p>
+      </div>
+      <div class="inside-card">
+        <span class="inside-icon">📚</span>
+        <h3>База знаний по 7 трекам</h3>
+        <p>Продукт · Трафик и контент · Продажи · Личный бренд · Юрбезопасность · Стратегия · Мышление. Записи эфиров, гайды, чек-листы, шаблоны — всё с удобной навигацией.</p>
+      </div>
+      <div class="inside-card">
+        <span class="inside-icon">🎙️</span>
+        <h3>Живая экспертиза — 2–4 эфира в месяц</h3>
+        <p>Не записи из 2019 года. Живые эфиры с разборами, Q&A и обратной связью от действующих практиков. Каждый месяц — фокус-тема, все эфиры вокруг неё.</p>
+      </div>
+      <div class="inside-card">
+        <span class="inside-icon">🔍</span>
+        <h3>Групповые разборы проектов</h3>
+        <p>Эксперты разбирают конкретно твой продукт, твою воронку, твой контент. Не «вообще про маркетинг», а «вот тут у тебя проблема, и вот как починить».</p>
+      </div>
+      <div class="inside-card">
+        <span class="inside-icon">👥</span>
+        <h3>Среда и нетворкинг</h3>
+        <p>Закрытый чат с участниками и экспертами. Нетворкинг-события. Поиск партнёров и клиентов прямо внутри клуба. Обмен опытом, контактами, аудиторией.</p>
+      </div>
+      <div class="inside-card">
+        <span class="inside-icon">🎁</span>
+        <h3>Привилегии и мероприятия</h3>
+        <p>Бесплатный ВИП-доступ ко всем мероприятиям. Скидки на обучение у спикеров-резидентов. Закрытые мастер-классы. Записи Инфоспринта «Вектор роста» + все бонусы спикеров.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOCK 6: STAGES -->
+<section class="stages">
+  <div class="container">
+    <div class="section-label light">Путь участника</div>
+    <h2>На каком этапе ты сейчас?</h2>
+    <p class="stages-sub">«Эволюция» — это не просто название. Это маршрут: от хаоса к устойчивому бизнесу. Найди свою стадию — и мы поможем перейти на следующую.</p>
+    <div class="stages-grid">
+      <div class="stage-card">
+        <span class="stage-icon">🌪️</span>
+        <div class="stage-num">Стадия 1</div>
+        <h3>Хаос</h3>
+        <div class="stage-meta">Выживание</div>
+        <p>Делаешь всё сам. Тушишь пожары. Утром — контент, днём — продажи, вечером — техничка. Доход нестабильный, энергия на нуле.</p>
+        <div class="stage-need">Нужно: карта, опора и ясность — что делать первым.</div>
+      </div>
+      <div class="stage-card">
+        <span class="stage-icon">🌱</span>
+        <div class="stage-num">Стадия 2</div>
+        <h3>Рост</h3>
+        <div class="stage-meta">Адаптация</div>
+        <p>Первые продажи есть, но нестабильно. Один месяц — хорошо, другой — тишина. Понимаешь, что есть слабые места, но не можешь понять где.</p>
+        <div class="stage-need">Нужно: найти и усилить слабые блоки.</div>
+      </div>
+      <div class="stage-card">
+        <span class="stage-icon">⚙️</span>
+        <div class="stage-num">Стадия 3</div>
+        <h3>Стабильность</h3>
+        <div class="stage-meta">Устойчивость</div>
+        <p>Предсказуемый доход, есть команда. Но чувствуешь, что упёрся в потолок. Рост замедлился. Хочется масштабироваться, но страшно.</p>
+        <div class="stage-need">Нужно: оптимизация и план масштабирования.</div>
+      </div>
+      <div class="stage-card">
+        <span class="stage-icon">🚀</span>
+        <div class="stage-num">Стадия 4</div>
+        <h3>Масштаб</h3>
+        <div class="stage-meta">Расцвет</div>
+        <p>Управляемый рост. Ты — стратег, а не человек-оркестр. Система работает. Теперь вопрос — как расти дальше и не потерять контроль.</p>
+        <div class="stage-need">Нужно: делегирование и новые точки роста.</div>
+      </div>
+    </div>
+    <div class="stages-note">
+      В «Эволюции» для каждой стадии — свой маршрут, свои материалы и свои разборы. Ты не получаешь одинаковый контент наравне со всеми — ты получаешь то, что нужно именно тебе, именно сейчас.
+    </div>
+  </div>
+</section>
+
+<!-- BLOCK 7: FOR WHOM -->
+<section class="forwhom">
+  <div class="container">
+    <div class="section-label">Для кого</div>
+    <h2>«Эволюция» — для тебя, если...</h2>
+    <div class="forwhom-cols">
+      <div class="forwhom-col-yes">
+        <div class="forwhom-col-head">✓ &nbsp;Тебе подойдёт</div>
+        <ul class="forwhom-list">
+          <li><span class="icon">✅</span> Ты эксперт, помогающий практик, коуч, психолог, наставник — и хочешь превратить экспертизу в стабильный онлайн-бизнес</li>
+          <li><span class="icon">✅</span> У тебя уже есть онлайн-проект, но доход скачет — и ты не понимаешь, в чём дело: в продукте, воронке или контенте</li>
+          <li><span class="icon">✅</span> Ты продюсер, который хочет системно развивать проекты</li>
+          <li><span class="icon">✅</span> Ты устал от разрозненных курсов и хочешь увидеть полную картину своего бизнеса</li>
+          <li><span class="icon">✅</span> Тебе важна среда: люди, которые растут и не занимаются инфоцыганщиной</li>
+        </ul>
+      </div>
+      <div class="forwhom-col-no">
+        <div class="forwhom-col-head">✗ &nbsp;Не для тебя, если</div>
+        <ul class="forwhom-list">
+          <li><span class="icon">❌</span> Ты ищешь «волшебную таблетку» и ждёшь, что кто-то сделает всё за тебя. Мы даём карту и поддержку — но идти придётся тебе.</li>
+          <li><span class="icon">❌</span> Тебе нужен «гуру на горе». У нас — команда равных практиков.</li>
+          <li><span class="icon">❌</span> Ты хочешь «быстрых миллионов за 3 дня». Мы строим стабильный бизнес — это требует времени.</li>
+          <li><span class="icon">❌</span> Ты не готов внедрять. Клуб ценит тех, кто делает, а не тех, кто «собирает информацию».</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOCK 8: SPEAKERS -->
+<section class="speakers">
+  <div class="container">
+    <div class="section-label">Команда</div>
+    <h2>Практики, которые закрывают все блоки твоего бизнеса</h2>
+    <p class="speakers-sub">Не «один эксперт, который разбирается во всём». А 9 профессионалов — каждый делает то, о чём говорит, и покажет на своих цифрах.</p>
+    <div class="speakers-grid">
+      <div class="speaker-card">
+        <div class="speaker-avatar">И</div>
+        <h3>Ирина Мажейкина</h3>
+        <div class="speaker-role">Продукт и линейка</div>
+        <p>Если клиенты «думают», просят скидку или молча уходят — проблема не в маркетинге. А в самом продукте. Разбирает продукты так, чтобы покупали без уговоров.</p>
+      </div>
+      <div class="speaker-card">
+        <div class="speaker-avatar">Е</div>
+        <h3>Елена Вишневская</h3>
+        <div class="speaker-role">Контент и проявленность</div>
+        <p>Постишь каждый день, а клиентов — три с половиной? Покажет, что именно идёт «в молоко» и как создавать меньше контента, но получать больше клиентов.</p>
+      </div>
+      <div class="speaker-card">
+        <div class="speaker-avatar">Т</div>
+        <h3>Татьяна Судакова</h3>
+        <div class="speaker-role">Повторные продажи и LTV</div>
+        <p>13 лет в маркетинге. Знает, как выстроить продуктовую линейку, чтобы деньги были в продуктах, а не в бесконечных прогревах.</p>
+      </div>
+      <div class="speaker-card">
+        <div class="speaker-avatar">С</div>
+        <h3>Светлана Паршукова</h3>
+        <div class="speaker-role">Продажи в переписке</div>
+        <p>«Я подумаю» — после этой фразы 80% экспертов теряют клиента навсегда. Структура диалога с конверсией 86% — без давления и шаблонных скриптов.</p>
+      </div>
+      <div class="speaker-card">
+        <div class="speaker-avatar">В</div>
+        <h3>Виктория Прохорова</h3>
+        <div class="speaker-role">Прогрев аудитории</div>
+        <p>Подписчики есть, продукт есть, продаж — нет. Закрывает пропасть между «подписался» и «купил» системно, независимо от размера аудитории.</p>
+      </div>
+      <div class="speaker-card">
+        <div class="speaker-avatar">И</div>
+        <h3>Ирина Сорокатая</h3>
+        <div class="speaker-role">YouTube для экспертов</div>
+        <p>80 млн за 2 года. На 6 000 подписчиков в ТГ. Не на миллионной аудитории — на пошаговой системе, которую может повторить любой эксперт.</p>
+      </div>
+      <div class="speaker-card">
+        <div class="speaker-avatar">О</div>
+        <h3>Ольга Патовина</h3>
+        <div class="speaker-role">Личный бренд и СМИ</div>
+        <p>Соцсети — хорошо. А СМИ, подкасты, ТВ — другой уровень. Как туда попасть, даже если ты «просто эксперт» с нулём публикаций.</p>
+      </div>
+      <div class="speaker-card">
+        <div class="speaker-avatar">Е</div>
+        <h3>Елена Олейник</h3>
+        <div class="speaker-role">Юридическая безопасность</div>
+        <p>Знаешь, сколько стоит штраф за неправильную оферту? А что бывает, когда клиент просит возврат без договора? Разберёт главные риски — просто и без птичьего языка.</p>
+      </div>
+      <div class="speaker-card leo">
+        <div class="speaker-avatar">Л</div>
+        <h3>Лео Фридман</h3>
+        <div class="speaker-role" style="color:var(--amber);">Стратегия и бизнес-модель</div>
+        <p>Можно знать всё про продажи, контент и трафик — и всё равно буксовать. Потому что нет стратегии. 25+ лет в бизнесе. Формула, которая превращает набор тактик в стабильный бизнес.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOCK 9: REVIEWS (placeholder) -->
+<section class="reviews">
+  <div class="container">
+    <div class="section-label">Отзывы</div>
+    <h2>Что говорят участники</h2>
+    <div class="reviews-placeholder" style="margin-top:40px;">
+      <span style="font-size:3rem;">💬</span>
+      <h3>Здесь будут отзывы участников</h3>
+      <p>Формат: имя · ниша · ситуация «до» → что получил → результат.<br />Скриншоты из чата и видеоотзывы приветствуются.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BLOCK 10: PRICING -->
+<section class="pricing" id="pricing">
+  <div class="container">
+    <div class="section-label">Тарифы</div>
+    <h2>Выбери свой формат участия</h2>
+    <p class="pricing-sub">Для участников Инфоспринта «Вектор роста» — специальная цена до 8 марта.</p>
+    <div class="deadline-badge">
+      ⏰ Специальная цена действует до 8 марта 2026 года. После — только стандартные тарифы. Без исключений.
+    </div>
+
+    <div class="includes-box">
+      <h3>Что входит во все тарифы:</h3>
+      <ul class="includes-list">
+        <li>Карта Эволюции: диагностика + маршрут 30/60/90 дней</li>
+        <li>Полная база знаний по 7 трекам</li>
+        <li>Стартовый пакет: Инфоспринт + все бонусы спикеров</li>
+        <li>2–4 живых эфира в месяц с разборами и Q&A</li>
+        <li>Групповые разборы проектов</li>
+        <li>Закрытый чат участников и экспертов</li>
+        <li>Бесплатный ВИП-доступ ко всем мероприятиям</li>
+        <li>Скидки на обучение спикеров-резидентов</li>
+        <li>Скидка на мастер-группу «Эволюция»</li>
+        <li>Закрытые мастер-классы только для участников</li>
+      </ul>
+    </div>
+
+    <div class="pricing-cards">
+      <div class="pricing-card">
+        <div class="pricing-body">
+          <div class="pricing-period">3 месяца</div>
+          <div class="pricing-price-old">5 000 руб.</div>
+          <div class="pricing-price-new">3 000 <span style="font-size:1.2rem;font-family:'Manrope',sans-serif;font-weight:400;">₽</span></div>
+          <div class="pricing-price-note">за 3 месяца · 1 000 ₽/мес</div>
+          <div class="pricing-save">Экономия 2 000 ₽</div>
+          <a href="#" class="btn btn-outline pricing-cta">Вступить →</a>
+        </div>
+      </div>
+      <div class="pricing-card featured">
+        <div class="pricing-badge">Популярный выбор</div>
+        <div class="pricing-body">
+          <div class="pricing-period">6 месяцев</div>
+          <div class="pricing-price-old">8 500 руб.</div>
+          <div class="pricing-price-new">6 000 <span style="font-size:1.2rem;font-family:'Manrope',sans-serif;font-weight:400;">₽</span></div>
+          <div class="pricing-price-note">за 6 месяцев · 1 000 ₽/мес</div>
+          <div class="pricing-save">Экономия 2 500 ₽</div>
+          <a href="#" class="btn btn-primary pricing-cta">Вступить →</a>
+        </div>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-body">
+          <div class="pricing-period">12 месяцев</div>
+          <div class="pricing-price-old">12 000 руб.</div>
+          <div class="pricing-price-new">9 900 <span style="font-size:1.2rem;font-family:'Manrope',sans-serif;font-weight:400;">₽</span></div>
+          <div class="pricing-price-note">за год · 825 ₽/мес</div>
+          <div class="pricing-save">Экономия 2 100 ₽ + лучшая цена за месяц</div>
+          <a href="#" class="btn btn-outline pricing-cta">Вступить →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="price-anchor">
+      <div>
+        <h3>Посчитай сам</h3>
+        <p>12 000 руб./год = 1 000 руб./мес = 33 руб. в день — дешевле чашки кофе. А ты получаешь команду из 9 экспертов, базу знаний, живые разборы, нетворкинг и все мероприятия. Один инсайт с разбора может окупить стоимость клуба в десятки раз.</p>
+      </div>
+      <a href="#pricing" class="btn btn-primary btn-lg">Вступить по спеццене →</a>
+    </div>
+  </div>
+</section>
+
+<!-- BLOCK 11: FAQ -->
+<section class="faq">
+  <div class="container">
+    <div class="section-label">Вопросы</div>
+    <h2>Задают чаще всего</h2>
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-question">Чем «Эволюция» отличается от обычных курсов? <span class="faq-icon">+</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Курс — это один эксперт, одна тема, один набор знаний. «Эволюция» — это команда из 9 практиков, которые закрывают все блоки твоего бизнеса. Плюс живые разборы, база знаний, среда и маршрут. Ты не просто учишься — ты внедряешь с поддержкой.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">У меня ещё нет онлайн-проекта — мне рано? <span class="faq-icon">+</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Нет. В клубе есть маршрут для новичков на первые 90 дней: с чего начать, в каком порядке, какие ошибки не делать. Начинать с системного понимания — это лучшее, что ты можешь сделать.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">У меня уже есть работающий проект — мне не будет слишком «базово»? <span class="faq-icon">+</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Тоже нет. Карта Эволюции определяет твою стадию и предлагает материалы и разборы под твой уровень. Плюс — групповые разборы, где эксперты смотрят на твой конкретный проект.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">Сколько времени нужно уделять клубу? <span class="faq-icon">+</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Минимум — 2–3 часа в месяц на эфиры и чат. Оптимум — 1–2 часа в неделю. Все записи сохраняются — смотри в удобное время.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">Что если мне не подойдёт? <span class="faq-icon">+</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Напиши в течение 14 дней — вернём деньги без вопросов. Мы уверены в ценности клуба и не держим людей насильно.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">Как устроена база знаний? <span class="faq-icon">+</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Все материалы организованы по 7 трекам: продукт, продажи, контент, привлечение, юрбезопасность, стратегия, мышление. Записи эфиров, гайды, чек-листы, шаблоны — с удобной навигацией и фильтрами.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">Можно ли получить индивидуальный разбор проекта? <span class="faq-icon">+</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Да. Групповые разборы проводятся регулярно — подаёшь заявку, и эксперт профильного блока разбирает твой проект. Для более глубокой работы — мастер-группа «Эволюция» (для участников клуба со скидкой).</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">Будут ли новые материалы или только то, что есть сейчас? <span class="faq-icon">+</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Каждый месяц — 2–4 новых эфира, новые материалы в базу знаний и фокус-тема месяца. Клуб живой и растёт вместе с участниками.</div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- BLOCK 12: FINAL CTA -->
+<section class="final-cta">
+  <div class="container" style="text-align:center;">
+    <div class="section-label light">Последний шаг</div>
+    <h2>Готов перестать собирать осколки — и увидеть полную картину своего бизнеса?</h2>
+    <p class="final-cta-text">Ты уже потратил время, деньги и нервы на курсы, наставников и «секретные формулы». Кое-что сработало, кое-что — нет. Но полной картины так и нет.<br /><br />«Эволюция» — это место, где все кусочки наконец складываются в одну систему. Не «ещё один курс». А экосистема, в которой ты растёшь.</p>
+    <a href="#pricing" class="btn btn-primary btn-lg">Вступить в «Эволюцию» →</a>
+    <p class="final-cta-micro">Специальная цена для участников Инфоспринта — до 8 марта.&nbsp;&nbsp;·&nbsp;&nbsp;14 дней гарантия возврата.</p>
+  </div>
+</section>
+
+<!-- BLOCK 13: P.S. FROM LEO -->
+<section class="ps-block">
+  <div class="container">
+    <div class="ps-inner">
+      <div class="ps-text">
+        <p><strong>P.S.</strong> Знаешь, я в бизнесе больше 25 лет. И самый важный вывод, который я сделал за это время — один человек не может знать всё. Даже я (что уж скрывать 😁).</p>
+        <p>Именно поэтому я создал «Эволюцию» не как «свой авторский курс», а как место, где работает команда. Каждый — профи в своём деле. Каждый — действующий практик. Я собрал людей, которым доверяю сам — и которые каждый день делают то, о чём говорят.</p>
+        <p>Я не обещаю, что будет легко. Не обещаю миллионы за неделю. Не обещаю, что кто-то сделает всё за тебя.</p>
+        <p>Но я обещаю: если ты готов работать — ты наконец-то увидишь свой проект целиком. И поймёшь, что именно нужно сделать, чтобы он начал приносить стабильный доход.</p>
+        <p><strong>Добро пожаловать в «Эволюцию».</strong></p>
+      </div>
+      <div class="ps-signature">
+        <div class="ps-avatar">Л</div>
+        <div>
+          <div class="ps-name">Лео Фридман</div>
+          <div class="ps-title">Основатель клуба «Эволюция» · 25+ лет в бизнесе</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <p>© 2026 Экспертный клуб «Эволюция» · <a href="#">Политика конфиденциальности</a> · <a href="#">Оферта</a></p>
+    <p style="margin-top:8px;">Специальная цена действует до 8 марта 2026 года</p>
+  </div>
+</footer>
+
+<!-- EXIT INTENT POPUP -->
+<div class="popup-overlay" id="exitPopup">
+  <div class="popup">
+    <button class="popup-close" id="closePopup">×</button>
+    <span class="popup-icon">📋</span>
+    <h3>Подожди — у тебя есть бесплатный вариант</h3>
+    <p>Скачай чек-лист «27 точек утечки денег в онлайн-школе» — и проверь свой проект прямо сейчас. Бесплатно.</p>
+    <a href="#" class="btn btn-primary">Скачать чек-лист →</a>
+  </div>
+</div>
+
+<script>
+  /* ===== FAQ ACCORDION ===== */
+  document.querySelectorAll('.faq-question').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const answer = item.querySelector('.faq-answer');
+      const isOpen = item.classList.contains('open');
+
+      // close all
+      document.querySelectorAll('.faq-item').forEach(i => {
+        i.classList.remove('open');
+        i.querySelector('.faq-answer').style.maxHeight = '0';
+      });
+
+      // open clicked if it was closed
+      if (!isOpen) {
+        item.classList.add('open');
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+      }
+    });
+  });
+
+  /* ===== EXIT INTENT POPUP ===== */
+  let popupShown = false;
+  document.addEventListener('mouseleave', e => {
+    if (e.clientY <= 0 && !popupShown) {
+      popupShown = true;
+      document.getElementById('exitPopup').classList.add('active');
+    }
+  });
+
+  document.getElementById('closePopup').addEventListener('click', () => {
+    document.getElementById('exitPopup').classList.remove('active');
+  });
+
+  document.getElementById('exitPopup').addEventListener('click', e => {
+    if (e.target === document.getElementById('exitPopup')) {
+      document.getElementById('exitPopup').classList.remove('active');
+    }
+  });
+
+  /* ===== COUNTDOWN TIMER (до 8 марта) ===== */
+  function updateCountdown() {
+    const deadline = new Date('2026-03-08T23:59:59');
+    const now = new Date();
+    const diff = deadline - now;
+    if (diff <= 0) return;
+
+    const days = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const minutes = Math.floor((diff % 3600000) / 60000);
+
+    const el = document.getElementById('countdown');
+    if (el) el.textContent = `${days}д ${hours}ч ${minutes}м`;
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 60000);
+</script>
+
+</body>
+</html>
